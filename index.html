@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Englisch-Training Klasse 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column; a sticky tab strip switches between five quizzes; each question is a bordered "Pergamentkarte" only where it needs to stand apart. */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#1d2730; --muted:#5b6872; --line:#d5dde2;
+  --accent:#2b4c8c; --accent-soft:#e3eaf7; --gold:#a4741c;
+  --ok:#2f7a45; --ok-soft:#e2f2e6; --bad:#b23a32; --bad-soft:#f8e3e1;
+  --display:"Vollkorn", Georgia, "Times New Roman", serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131a20; --surface:#1b242c; --ink:#e4eaee; --muted:#9aa8b2; --line:#2e3a44;
+  --accent:#8eaee8; --accent-soft:#22324d; --gold:#e0b45a;
+  --ok:#6cc58a; --ok-soft:#1d3426; --bad:#ee8a82; --bad-soft:#3d2120; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem}
+h2{font-size:1.5rem;margin-bottom:.4rem}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.lead{color:var(--muted);margin:.5rem 0 0}
+header{display:grid;gap:.25rem;margin-bottom:1.2rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;margin-bottom:1.4rem}
+nav button{flex:0 0 auto;font:600 .92rem var(--body);padding:.45rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+nav button .s{font-variant-numeric:tabular-nums;opacity:.8;font-weight:400;margin-left:.3rem}
+.intro{color:var(--muted);margin:0 0 1.2rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.q .num{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.q .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-left:.4rem}
+.q p.qt{margin:.25rem 0 .7rem;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:.6rem;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-weight:700;color:var(--muted);min-width:1.2rem}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:.7rem}
+.btn{font:600 .95rem var(--body);padding:.5rem .95rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem}
+input[type=text]{min-width:0;flex:1 1 200px}
+textarea{width:100%;min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{margin-top:.7rem;padding:.6rem .8rem;border-radius:8px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.no{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.fb b.v{display:block;margin-bottom:.15rem}
+.order-item{display:flex;gap:.6rem;align-items:center;padding:.35rem 0}
+.order-item select{flex:0 0 auto}
+.score{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:1.6rem 0 0;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline}
+.score .big{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.score .hint{color:var(--muted);font-size:.92rem;flex-basis:100%}
+.model{white-space:normal}
+.model ul{margin:.3rem 0 .2rem;padding-left:1.2rem}
+.grade{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+.selfrate{display:flex;gap:6px;flex-wrap:wrap;margin-top:.6rem}
+.selfrate button{font:600 .85rem var(--body);padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.selfrate button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+footer{color:var(--muted);font-size:.88rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(-3px);opacity:.4}}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Englisch · Klasse 7 · Arbeit am Fr, 4.12.2026</span>
+    <h1>If clauses, adventure holidays, diary entry, relative clauses</h1>
+    <p class="lead">Fünf Übungsrunden zur Checkliste: if clauses, Wortschatz adventure holidays, relative clauses und contact clauses, Tagebucheintrag, und zum Schluss eine Probearbeit mit offenen Aufgaben. Antworten werden sofort geprüft; jede Antwort hat eine Erklärung. Aufgaben mit „1,3“ sind die schwereren.</p>
+  </header>
+  <nav id="tabs" role="tablist"></nav>
+  <main id="panel"></main>
+  <div id="score"></div>
+  <footer>
+    Grundlage: Checkliste (if clauses, adventure holidays und Vokabeln, Tagebucheintrag schreiben, Relativsätze mit who/which, contact clauses). Buchseiten und Arbeitsblätter lagen nicht vor; der Stoff folgt dem üblichen Lehrplan Englisch Klasse 7 am Gymnasium (if clauses Typ 1 und 2; Typ 3 kommt meist erst in Klasse 8). Der Vokabeltrainer folgt, sobald die Vokabelliste da ist.<br>
+    Notenhinweis: Die Prozent-Einschätzung ist nur eine grobe Orientierung, keine offizielle Notentabelle.
+  </footer>
+</div>
+
+<script>
+const QUIZZES = [
+{ id:"if", title:"1 · If clauses", short:"If clauses",
+  intro:"Checkliste: if clauses (Bedingungssätze) Typ 1 und Typ 2 bilden und richtig verwenden. Aufgaben mit „1,3“ sind die schwereren, die du für eine sehr gute Note brauchst.",
+  rule:"<b>Typ 1 (real, gut möglich):</b> If + simple present, will + Infinitiv. <i>If it rains, we will stay in the tent.</i><br><b>Typ 2 (unwahrscheinlich / nur vorgestellt):</b> If + simple past, would + Infinitiv. <i>If I had a boat, I would sail round the world.</i><br><b>Goldene Regel:</b> Im if-Teil steht NIE will oder would. <b>Komma:</b> nur, wenn der if-Satz vorne steht.",
+  qs:[
+  {t:"mc", q:"If it rains tomorrow, we ___ the canoe trip.", o:["will cancel","would cancel","cancel","cancelled"], a:0, ex:"Typ 1: Regen morgen ist gut möglich. If + simple present (rains), Hauptsatz: will + Infinitiv (will cancel)."},
+  {t:"mc", q:"If I ___ a million euros, I would travel to Canada.", o:["had","have","would have","will have"], a:0, ex:"Typ 2: Eine Million zu haben ist unwahrscheinlich. Im if-Teil steht das simple past (had), im Hauptsatz would + Infinitiv."},
+  {t:"mc", q:"If you don't wear a helmet, the instructor ___ you climb.", o:["won't let","wouldn't let","doesn't let","didn't let"], a:0, ex:"Typ 1: If + simple present (don't wear) → will not / won't + Infinitiv."},
+  {t:"tf", q:"Dieser Satz ist richtig: „If it will rain, we will stay at home.“", a:false, ex:"Falsch. Im if-Teil steht kein will. Richtig: If it rains, we will stay at home."},
+  {t:"mc", q:"Welcher Satz ist richtig?", o:["If I were you, I would take a warm jacket.","If I would be you, I would take a warm jacket.","If I am you, I would take a warm jacket.","If I was you, I will take a warm jacket."], a:0, ex:"„If I were you, I would …“ ist ein fester Ausdruck für Ratschläge (Typ 2). Kein would im if-Teil. „were“ geht bei Typ 2 für alle Personen (I/he/she were) und ist in der Arbeit die sichere Wahl."},
+  {t:"multi", q:"Welche Sätze sind richtig? (mehrere richtig)", o:["If we leave now, we will catch the bus.","If she studied more, she would get better marks.","If he would have time, he would come with us.","We will go swimming if the water is warm enough.","If they will win, they will be happy."], a:[0,1,3], ex:"Satz 3 und 5 haben would/will im if-Teil, das ist falsch. Richtig wäre: If he had time, he would come. / If they win, they will be happy. Satz 4 zeigt: Der if-Satz darf auch hinten stehen (dann ohne Komma)."},
+  {t:"mc", q:"Wann benutzt du if clauses Typ 2?", o:["Für Dinge, die unwahrscheinlich oder nur vorgestellt sind","Für Dinge, die wahrscheinlich passieren werden","Für Dinge, die gestern passiert sind","Für Regeln und Naturgesetze"], a:0, ex:"Typ 2 = Gedankenspiel (If I were a bird …, If I won the lottery …). Obwohl das simple past drinsteht, geht es NICHT um die Vergangenheit, sondern um Gegenwart oder Zukunft."},
+  {t:"fill", q:"If the weather ___ (be) nice on Saturday, we will go hiking.", acc:["is","'s"], ex:"is. Typ 1: Im if-Teil simple present, also „is“ (nicht „will be“)."},
+  {t:"fill", q:"If I ___ (live) by the sea, I would go surfing every day.", acc:["lived"], ex:"lived. Typ 2: Im if-Teil simple past."},
+  {t:"fill", q:"If you hurry, you ___ (not miss) the bus.", acc:["won't miss","will not miss"], ex:"won't miss (= will not miss). Typ 1: Hauptsatz mit will/won't + Infinitiv."},
+  {t:"fill", q:"If my parents allowed me to go rafting, I ___ (be) so happy.", acc:["would be","'d be"], ex:"would be. Typ 2: if + simple past (allowed), Hauptsatz would + Infinitiv."},
+  {t:"fill", tag:"1,3", q:"We ___ (not get) lost if we had a map.", acc:["wouldn't get","would not get"], ex:"wouldn't get. Der if-Satz steht hinten (if we had = simple past, also Typ 2). Erst den if-Teil anschauen, dann den Typ bestimmen!"},
+  {t:"mc", tag:"1,3", q:"Wo steht ein Komma?", o:["Nur, wenn der if-Satz vorne steht: If it's sunny, we'll go to the beach.","Immer, auch: We'll go to the beach, if it's sunny.","Nie","Nur, wenn der Hauptsatz vorne steht"], a:0, ex:"If-Satz vorne → Komma. Hauptsatz vorne → kein Komma. Das ist anders als im Deutschen!"},
+  {t:"mc", tag:"1,3", q:"Tom sagt: „I'm not tall enough to play in the basketball team.“ Welcher Satz drückt aus, was Tom sich wünscht?", o:["If I were taller, I would play in the basketball team.","If I am taller, I will play in the basketball team.","If I was taller, I will play in the basketball team.","If I would be taller, I played in the basketball team."], a:0, ex:"Tom ist nicht groß genug, das ist Realität. Das Gegenteil davon ist nur vorgestellt → Typ 2: If I were taller, I would play …"},
+  {t:"mc", tag:"1,3", q:"Was ist der Unterschied? A: „If I see Mia, I'll tell her.“ B: „If I saw Mia, I'd tell her.“", o:["A: Ich treffe Mia wahrscheinlich. B: Es ist eher unwahrscheinlich, dass ich sie treffe.","A ist Vergangenheit, B ist Gegenwart.","Es gibt keinen Unterschied.","A ist höflich, B ist unhöflich."], a:0, ex:"Typ 1 = realistisch möglich, Typ 2 = unwahrscheinlich/vorgestellt. Das simple past in B bedeutet NICHT Vergangenheit."},
+  ]},
+{ id:"voc", title:"2 · Adventure holidays", short:"Vocab",
+  intro:"Checkliste: Wortschatz zum Thema adventure holidays (Aktivitäten, Ausrüstung, Gefühle). Sobald die Vokabelliste da ist, kommt noch ein eigener Vokabeltrainer dazu.",
+  rule:"<b>Merke:</b> Aktivitäten mit -ing stehen oft mit <b>go</b>: go canoeing, go hiking, go climbing. <b>-ing oder -ed?</b> -ing beschreibt die Sache (<i>The zip line was thrilling.</i>), -ed beschreibt das Gefühl (<i>I was thrilled / frightened.</i>).",
+  qs:[
+  {t:"mc", q:"You go down a river in a rubber boat with a group of people, over fast water (rapids). This is …", o:["rafting","sailing","snorkelling","surfing"], a:0, ex:"rafting = Wildwasserfahren im Schlauchboot. rapids = Stromschnellen."},
+  {t:"mc", q:"You go down a steep rock wall on a rope, moving backwards. This is …", o:["abseiling","rock climbing","diving","hiking"], a:0, ex:"abseiling = abseilen (nach unten). rock climbing = klettern (nach oben)."},
+  {t:"mc", q:"We ___ canoeing on the lake yesterday.", o:["went","did","played","made"], a:0, ex:"go + -ing-Aktivität: go canoeing, go hiking, go swimming. In der Vergangenheit: went canoeing."},
+  {t:"fill", q:"Schwimmweste = ___", acc:["life jacket","lifejacket","a life jacket","a lifejacket","life vest","life-jacket"], ex:"life jacket. Beim Kanu- oder Raftingfahren Pflicht!"},
+  {t:"fill", q:"Schlafsack = ___", acc:["sleeping bag","a sleeping bag","sleeping-bag"], ex:"sleeping bag."},
+  {t:"fill", q:"Zelt = ___", acc:["tent","a tent"], ex:"tent. to put up a tent = ein Zelt aufbauen."},
+  {t:"fill", q:"Taschenlampe (britisches Englisch) = ___", acc:["torch","a torch"], ex:"torch (BE). Im amerikanischen Englisch: flashlight."},
+  {t:"fill", q:"Jugendherberge = ___", acc:["youth hostel","a youth hostel","hostel"], ex:"youth hostel."},
+  {t:"fill", q:"The ___ (Aussicht) from the top of the mountain was breathtaking.", acc:["view"], ex:"view = Aussicht, Blick. breathtaking = atemberaubend."},
+  {t:"mc", q:"Welches Wort passt NICHT in die Reihe (Kletterausrüstung)?", o:["sunburn","helmet","harness","rope"], a:0, ex:"helmet (Helm), harness (Klettergurt), rope (Seil) sind Ausrüstung. sunburn = Sonnenbrand."},
+  {t:"mc", q:"We were all ___ after the 20 km hike, we fell asleep at 8 pm.", o:["exhausted","excited","brave","thrilling"], a:0, ex:"exhausted = völlig erschöpft. excited = aufgeregt (vor Freude), brave = mutig."},
+  {t:"multi", q:"Welche Aktivitäten finden im oder auf dem Wasser statt? (mehrere richtig)", o:["canoeing","snorkelling","kayaking","abseiling","rock climbing","rafting"], a:[0,1,2,5], ex:"canoeing, snorkelling (schnorcheln), kayaking, rafting. abseiling und rock climbing passieren an Felsen."},
+  {t:"mc", tag:"1,3", q:"The zip line was really ___. I was a bit ___ at first.", o:["thrilling – frightened","thrilled – frightening","thrilling – frightening","thrilled – frightened"], a:0, ex:"Die Seilrutsche (Sache) ist thrilling (-ing). Ich (Gefühl) bin frightened (-ed). Genauso: boring/bored, exciting/excited, tiring/tired."},
+  {t:"mc", tag:"1,3", q:"Our guide was ___: she explained everything twice and waited for the slow kids.", o:["patient","dangerous","exhausted","lonely"], a:0, ex:"patient = geduldig. Gefühle und Eigenschaften genau beschreiben bringt Punkte im Tagebucheintrag."},
+  ]},
+{ id:"rel", title:"3 · Relative clauses", short:"Relativsätze",
+  intro:"Checkliste: Relativsätze mit who und which bilden und wissen, wann man das Relativpronomen weglassen kann (contact clauses).",
+  rule:"<b>who</b> für Personen, <b>which</b> für Dinge und Tiere, <b>that</b> geht für beide.<br><b>Contact clause:</b> Das Relativpronomen darf weg, wenn direkt danach ein neues <b>Subjekt</b> kommt (Nomen oder Pronomen: I, we, my dad …). Kommt direkt danach ein <b>Verb</b>, muss es bleiben.<br><i>The film (which) we saw was great.</i> → darf weg. <i>The girl who helped me was nice.</i> → muss bleiben.",
+  qs:[
+  {t:"mc", q:"The instructor ___ showed us how to paddle was very patient.", o:["who","which","whose","what"], a:0, ex:"instructor = Person → who (oder that)."},
+  {t:"mc", q:"The tent ___ we put up in the rain was wet inside.", o:["which","who","what","where"], a:0, ex:"tent = Ding → which (oder that, oder ganz weglassen, weil danach ein Subjekt kommt: we)."},
+  {t:"mc", q:"This is the canoe ___ has a hole in it.", o:["which","who","what","whose"], a:0, ex:"canoe = Ding → which. Typischer Fehler: „what“ ist kein Relativpronomen in solchen Sätzen."},
+  {t:"tf", q:"„that“ kann in diesen Relativsätzen who und which ersetzen.", a:true, ex:"Richtig. The girl that won … / The tent that we put up … Wenn ihr im Unterricht nur who/which geübt habt, benutze in der Arbeit lieber who/which."},
+  {t:"fill", q:"Lisa is the girl ___ won the climbing competition.", acc:["who","that"], ex:"who (Person). Darf nicht weg, weil direkt danach ein Verb kommt (won)."},
+  {t:"fill", q:"We stayed at a campsite ___ was next to a lake.", acc:["which","that"], ex:"which (Ding). Darf nicht weg, weil direkt danach ein Verb kommt (was)."},
+  {t:"order", q:"Bringe die Satzteile in die richtige Reihenfolge.", items:["The guide","who","took us up the mountain","knew","every path."], ex:"The guide (who took us up the mountain) knew every path. Der Relativsatz steht direkt hinter dem Nomen, das er beschreibt."},
+  {t:"mc", q:"In welchem Satz darfst du das Relativpronomen weglassen?", o:["The film which we saw yesterday was great.","The man who lives next door is a mountain guide.","The bus which goes to the lake leaves at 9.","The girl who helped me was really nice."], a:0, ex:"Nach „which“ kommt „we“ (Subjekt) → darf weg: The film we saw yesterday was great. In den anderen Sätzen kommt direkt ein Verb (lives, goes, helped)."},
+  {t:"tf", q:"In „The boy who sits next to me is from Italy“ kannst du „who“ weglassen.", a:false, ex:"Falsch. Nach who kommt direkt ein Verb (sits). Dann ist who das Subjekt und muss bleiben."},
+  {t:"multi", q:"In welchen Sätzen darfst du das Relativpronomen weglassen? (mehrere richtig)", o:["The souvenirs which I bought were expensive.","The guide who we met on the first day was funny.","The kids who were in my group were nice.","The rope which holds you must be strong.","The lake which we swam in was cold."], a:[0,1,4], ex:"Weglassen geht, wenn ein Subjekt folgt: which I, who we, which we. Bei „who were“ und „which holds“ folgt ein Verb, da muss es bleiben."},
+  {t:"mc", q:"Regel: Du darfst who/which/that weglassen, wenn …", o:["direkt danach ein neues Subjekt kommt (Nomen oder Pronomen)","direkt danach ein Verb kommt","es sich auf eine Person bezieht","der Satz sehr lang ist"], a:0, ex:"Dann ist das Relativpronomen Objekt, und Objektpronomen dürfen weg. Den Satz ohne Pronomen nennt man contact clause."},
+  {t:"fill", q:"Schreibe als contact clause: „The pizza which we ate at the campsite was awful.“ → The pizza ___ at the campsite was awful.", acc:["we ate"], ex:"The pizza we ate at the campsite was awful. „which“ fällt weg, weil danach das Subjekt „we“ kommt."},
+  {t:"mc", tag:"1,3", q:"Finde den Fehler: „The museum who we visited was boring.“", o:["who → which (oder ganz weglassen)","who → whose","boring → bored","Der Satz ist richtig."], a:0, ex:"museum = Ding → which. Weil danach „we“ kommt, geht auch: The museum we visited was boring. „boring“ ist richtig (das Museum langweilt)."},
+  {t:"fill", tag:"1,3", q:"Verbinde mit einer contact clause: „Mia has a new backpack. She bought it in London.“ → Mia has a new backpack ___ in London.", acc:["she bought"], ex:"Mia has a new backpack she bought in London. Achtung: „it“ fällt weg! Falsch wäre: … she bought it in London."},
+  {t:"tf", tag:"1,3", q:"In „The girl I told you about is here.“ wurde ein Relativpronomen weggelassen.", a:true, ex:"Richtig. Vollständig: The girl who/that I told you about is here. Nach „girl“ kommt direkt das Subjekt „I“, deshalb contact clause."},
+  ]},
+{ id:"diary", title:"4 · Diary entry", short:"Tagebuch",
+  intro:"Checkliste: einen Tagebucheintrag (diary entry) schreiben. Was gehört hinein, welche Zeitform, wie wird er lebendig?",
+  rule:"<b>Aufbau:</b> Datum + „Dear Diary,“ → Was ist heute passiert (der Reihe nach)? → Gefühle und Gedanken → Ausblick (morgen …) + kurzer Schluss.<br><b>Sprache:</b> Ich-Form, meist <b>simple past</b>, persönlich und locker, Verbindungswörter (first, then, after that, later, finally), starke Adjektive. <b>Bonus für 1,3:</b> eine if clause und ein bis zwei Relativsätze einbauen.",
+  qs:[
+  {t:"mc", q:"Wie beginnt ein Tagebucheintrag normalerweise?", o:["Saturday, 12th July – Dear Diary,","Dear Sir or Madam,","Once upon a time …","Hi everyone, welcome to my blog!"], a:0, ex:"Datum und „Dear Diary,“. „Dear Sir or Madam“ ist ein formeller Brief, „Once upon a time“ ein Märchen."},
+  {t:"multi", q:"Was gehört zu einem diary entry? (mehrere richtig)", o:["Ich-Form (I / we)","meist simple past","Gefühle und Gedanken","lockere, persönliche Sprache","formeller Schluss „Yours faithfully“","Schlagzeile wie in der Zeitung"], a:[0,1,2,3], ex:"Ein Tagebuch ist privat und persönlich. „Yours faithfully“ gehört in formelle Briefe, Schlagzeilen in Zeitungsartikel."},
+  {t:"mc", q:"Welche Zeitform benutzt du hauptsächlich, wenn du erzählst, was heute passiert ist?", o:["simple past","simple present","will-future","present progressive"], a:0, ex:"simple past (we went, I saw). Für Gefühle jetzt geht present (I'm so tired now), für Pläne will/going to (Tomorrow we're going to …)."},
+  {t:"order", q:"Bringe den Tag in die richtige Reihenfolge.", items:["In the morning we packed our backpacks.","After breakfast our guide took us to the river.","In the afternoon we went rafting.","In the evening we sat around the campfire.","Before I went to bed, I wrote this entry."], ex:"Ein Tagebucheintrag erzählt chronologisch. Zeitangaben wie in the morning, after that, in the evening helfen dem Leser."},
+  {t:"fill", q:"Yesterday we ___ (go) rock climbing.", acc:["went"], ex:"go – went – gone."},
+  {t:"fill", q:"I ___ (feel) really scared at first.", acc:["felt"], ex:"feel – felt – felt."},
+  {t:"fill", q:"After lunch we ___ (swim) in the lake.", acc:["swam"], ex:"swim – swam – swum."},
+  {t:"fill", q:"Our guide ___ (catch) a huge fish.", acc:["caught"], ex:"catch – caught – caught."},
+  {t:"fill", q:"I ___ (not sleep) well because of the mosquitoes.", acc:["didn't sleep","did not sleep"], ex:"didn't sleep. Verneinung im simple past: didn't + Infinitiv (nicht: didn't slept)."},
+  {t:"mc", q:"Welcher Satz passt am besten in einen lebendigen Tagebucheintrag?", o:["When I stepped off the platform, my heart was beating like crazy, but after two seconds I was screaming with joy!","The zip line was okay.","The zip line is 300 metres long and opened in 2015.","Everybody should always wear a helmet."], a:0, ex:"Gefühle, Details, starke Verben. Satz 3 klingt wie ein Infotext, Satz 4 wie eine Regel."},
+  {t:"mc", q:"Welcher Schluss passt zu einem diary entry?", o:["I'm so tired now. I can't wait for tomorrow's canoe tour. Good night!","Yours sincerely, Leo","The End.","Please write back soon."], a:0, ex:"Kurzer Ausblick und persönlicher Abschluss. „Yours sincerely“ und „Please write back“ gehören zu Briefen: Ein Tagebuch schreibt nicht zurück."},
+  {t:"tf", q:"Im Tagebucheintrag solltest du keine Gefühle beschreiben, sondern nur Fakten berichten.", a:false, ex:"Falsch. Gefühle und Gedanken sind das Wichtigste im Tagebuch (I was so nervous … I couldn't believe it …)."},
+  {t:"mc", tag:"1,3", q:"Finde den Fehler: „Yesterday we have climbed a mountain.“", o:["have climbed → climbed (bei yesterday nur simple past)","Yesterday → Tomorrow","a → the","Der Satz ist richtig."], a:0, ex:"Signalwörter wie yesterday, last week, two days ago → simple past. Present perfect geht nicht mit einer genauen Zeitangabe in der Vergangenheit."},
+  {t:"multi", tag:"1,3", q:"Was macht deinen Eintrag besser für eine 1,3? (mehrere richtig)", o:["verschiedene Verbindungswörter (first, then, after that, finally)","starke Adjektive (breathtaking, exhausted, terrifying)","eine if clause und Relativsätze einbauen","oft „and then … and then …“ schreiben","alles im simple present schreiben"], a:[0,1,2], ex:"Abwechslung und Grammatik aus der Unit zeigen, was du kannst. „and then“ immer wieder wirkt eintönig."},
+  ]},
+{ id:"probe", title:"5 · Probearbeit", short:"Probe",
+  intro:"Sechs Aufgaben wie in der echten Arbeit. Erst selbst schreiben (auf Englisch, in ganzen Sätzen), dann die Musterlösung vergleichen und dich selbst einschätzen.",
+  qs:[
+  {t:"open", tag:"If clauses · Typ 1 und 2", q:"Complete the sentences. 1) If it rains on our camping trip, … 2) If I could go anywhere in the world, … 3) My parents will be angry if … 4) If I were a famous adventurer, …", model:"<ul><li>1) If it rains on our camping trip, <b>we will stay</b> in the tent and play cards. (Typ 1: will)</li><li>2) If I could go anywhere in the world, <b>I would go</b> to New Zealand. (Typ 2: would)</li><li>3) My parents will be angry if <b>I come</b> home late. (Typ 1: if-Teil im simple present, KEIN will)</li><li>4) If I were a famous adventurer, <b>I would climb</b> Mount Everest. (Typ 2)</li></ul>", grade:"2,0: drei Sätze grammatisch richtig. 1,7: alle vier richtig, kleine Fehler. 1,3: alle vier richtig, Typ 1/2 sicher erkannt, inhaltlich interessant und ohne Rechtschreibfehler."},
+  {t:"open", tag:"If clauses · Typ 2", q:"Write if clauses type 2. 1) I don't have a tent, so I can't go camping. 2) Tim is scared of heights, so he doesn't go climbing. 3) We don't live near the sea, so we don't go surfing.", model:"<ul><li>1) If I had a tent, I would (could) go camping.</li><li>2) If Tim wasn't/weren't scared of heights, he would go climbing.</li><li>3) If we lived near the sea, we would go surfing.</li></ul>Trick: Die Realität umdrehen (don't have → had, is → wasn't/weren't, don't live → lived).", grade:"2,0: zwei Sätze richtig. 1,7: alle drei, kleine Fehler. 1,3: alle drei fehlerfrei inkl. Verneinung umgedreht (Satz 2)."},
+  {t:"open", tag:"Relative clauses", q:"Join the sentences with who or which. 1) This is the girl. She showed me the way to the hostel. 2) We hired some bikes. They were very old. 3) I've got a friend. He goes kayaking every weekend. 4) The cave was dark and cold. We explored it on Tuesday.", model:"<ul><li>1) This is the girl who showed me the way to the hostel.</li><li>2) We hired some bikes which were very old.</li><li>3) I've got a friend who goes kayaking every weekend.</li><li>4) The cave which we explored on Tuesday was dark and cold. (Oder als contact clause: The cave we explored on Tuesday …) Achtung: „it“ fällt weg!</li></ul>", grade:"2,0: drei Sätze richtig. 1,7: alle vier, kleine Fehler. 1,3: alle vier fehlerfrei, Satz 4 richtig umgestellt und ohne doppeltes „it“."},
+  {t:"open", tag:"Contact clauses · Begründen", q:"Can you leave out the relative pronoun? Write the sentences without it where possible and explain why or why not. 1) The man who runs the campsite is very friendly. 2) The photos which I took on the trip are great. 3) The instructor who we had on Monday was strict. 4) The path which leads to the waterfall is closed.", model:"<ul><li>1) Nein: who + Verb (runs). who ist Subjekt.</li><li>2) Ja: The photos I took on the trip are great. (which + Subjekt I)</li><li>3) Ja: The instructor we had on Monday was strict. (who + Subjekt we)</li><li>4) Nein: which + Verb (leads).</li></ul>", grade:"2,0: drei richtig entschieden. 1,7: alle vier richtig. 1,3: alle vier richtig UND die Regel (Subjekt oder Verb danach) selbst erklärt."},
+  {t:"open", tag:"Vocabulary", q:"Describe an adventure holiday you would like to go on. Write 5–6 sentences and use at least 8 words from the topic (activities, equipment, feelings).", model:"<p>I would love to go on an adventure holiday in Wales. We would stay at a campsite next to a lake and sleep in tents. In the morning we would go canoeing or kayaking, so we would need life jackets. In the afternoon an instructor would take us rock climbing and abseiling. I would wear a helmet and a harness because safety is important. If the weather was good, we would hike up a mountain and enjoy the breathtaking view. In the evening we would be exhausted but happy.</p>", grade:"2,0: 8 Wörter richtig benutzt, verständlich. 1,7: abwechslungsreiche Sätze, wenige Fehler. 1,3: mehr als 8 Themenwörter, -ed/-ing richtig, eine if clause oder ein Relativsatz eingebaut."},
+  {t:"open", tag:"Writing · Diary entry", q:"You are on an adventure holiday. Write a diary entry about your most exciting (or worst) day. Write about 150 words. Use the simple past, describe your feelings, and use at least one if clause and two relative clauses.", model:"<p><i>Wednesday, 15th July</i><br>Dear Diary,<br>What a day! This morning our instructor Sam, who is from Scotland, took us to the river. First, we put on our life jackets and helmets. I felt really nervous because I had never been rafting before. After that, we climbed into the boat and paddled towards the rapids. Suddenly a huge wave hit us and Ben fell into the water! Luckily, Sam pulled him out quickly. Later we stopped at a waterfall which was absolutely breathtaking. We had a picnic and laughed about Ben's swim. In the evening we sat around the campfire and ate the sausages we had bought in the village. I'm exhausted now, but it was the best day of the holiday so far. If the weather is good tomorrow, we will go rock climbing. I can't wait!<br>Good night!</p><ul><li>Datum + Dear Diary ✓ · simple past ✓ · Gefühle (nervous, exhausted) ✓ · Verbindungswörter ✓</li><li>Relativsätze: who is from Scotland, which was breathtaking, (that) we had bought ✓ · if clause Typ 1 ✓ · Schluss mit Ausblick ✓</li></ul>", grade:"2,0: Aufbau stimmt, überwiegend simple past, Gefühle genannt, einige Fehler. 1,7: lebendig erzählt, Verbindungswörter, if clause und Relativsätze richtig, wenige Fehler. 1,3: abwechslungsreicher Wortschatz, starke Adjektive, alle Grammatikpunkte fehlerfrei eingebaut, klarer Schluss."},
+  ]}
+];
+
+
+const LS="englisch-quiz-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){state={}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+let current=QUIZZES[0].id;
+try{const h=location.hash.slice(1); if(QUIZZES.some(q=>q.id===h)) current=h;}catch(e){}
+
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/[\u2019\u2018`´]/g,"'").replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();
+const L="ABCDEFGHIJ";
+
+function seededShuffle(arr,seed){const a=arr.map((v,i)=>i);let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function qState(qid,i){state[qid]=state[qid]||{};return state[qid][i]}
+function setQ(qid,i,v){state[qid]=state[qid]||{};state[qid][i]=v;save();renderTabs();renderScore()}
+
+function tally(quiz){
+  let done=0,ok=0,total=0;
+  quiz.qs.forEach((q,i)=>{ if(q.t==="open") return; total++; const s=(state[quiz.id]||{})[i]; if(s&&s.done){done++; if(s.ok) ok++;} });
+  return {done,ok,total};
+}
+function renderTabs(){
+  const nav=$("#tabs"); nav.innerHTML="";
+  QUIZZES.forEach(qz=>{
+    const b=document.createElement("button"); b.setAttribute("role","tab"); b.setAttribute("aria-selected",qz.id===current);
+    const t=tally(qz);
+    b.innerHTML=esc(qz.title)+(t.total?`<span class="s">${t.ok}/${t.total}</span>`:"");
+    b.onclick=()=>{current=qz.id;try{history.replaceState(null,"","#"+qz.id)}catch(e){};render();window.scrollTo({top:0})};
+    nav.appendChild(b);
+  });
+}
+function fb(el,ok,text,info){const d=document.createElement("div");d.className="fb "+(info?"info":ok?"ok":"no");d.innerHTML=(info?"":`<b class="v">${ok?"Richtig!":"Nicht ganz."}</b>`)+text;el.appendChild(d)}
+
+function renderQ(quiz,q,i){
+  const box=document.createElement("section"); box.className="q";
+  const n=quiz.qs.filter(x=>x.t!=="open").length;
+  box.innerHTML=`<div class="num">Aufgabe ${i+1}${q.tag?`<span class="tag">${esc(q.tag)}</span>`:""}</div><p class="qt">${esc(q.q)}</p>`;
+  const s=qState(quiz.id,i)||{};
+  if(q.t==="mc"||q.t==="tf"){
+    const opts=q.t==="tf"?["richtig","falsch"]:q.o;
+    const correct=q.t==="tf"?(q.a?0:1):q.a;
+    const order=q.t==="tf"?[0,1]:seededShuffle(opts,i*7+quiz.id.length*13+3);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";
+      b.innerHTML=`<span class="k">${q.t==="tf"?"":L[k]}</span><span>${esc(opts[oi])}</span>`;
+      if(s.done){b.disabled=true; if(oi===correct) b.classList.add("right"); else if(oi===s.pick) b.classList.add("wrong");}
+      b.onclick=()=>{setQ(quiz.id,i,{done:true,ok:oi===correct,pick:oi});rerender(box,quiz,q,i)};
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(s.done) fb(box,s.ok,esc(q.ex));
+  }
+  else if(q.t==="multi"){
+    const order=seededShuffle(q.o,i*11+quiz.id.length*5+1);
+    const picked=new Set(s.picks||[]);
+    const wrap=document.createElement("div");wrap.className="opts";
+    order.forEach((oi,k)=>{
+      const b=document.createElement("button");b.className="opt";b.type="button";b.setAttribute("aria-pressed",picked.has(oi));
+      b.innerHTML=`<span class="k">${picked.has(oi)?"☑":"☐"}</span><span>${esc(q.o[oi])}</span>`;
+      if(s.done){b.disabled=true;const c=q.a.includes(oi); if(c) b.classList.add("right"); else if(picked.has(oi)) b.classList.add("wrong");}
+      else{ if(picked.has(oi)) b.classList.add("sel");
+        b.onclick=()=>{picked.has(oi)?picked.delete(oi):picked.add(oi);state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:[...picked]};save();rerender(box,quiz,q,i)}; }
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!picked.size;
+      c.onclick=()=>{const ok=q.a.length===picked.size&&q.a.every(x=>picked.has(x));setQ(quiz.id,i,{done:true,ok,picks:[...picked]});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,(s.ok?"":"Grün markiert sind alle richtigen Antworten. ")+esc(q.ex));
+  }
+  else if(q.t==="fill"){
+    const r=document.createElement("div");r.className="row";
+    const inp=document.createElement("input");inp.type="text";inp.id=`f-${quiz.id}-${i}`;inp.placeholder="Antwort eintippen";inp.lang="en";inp.setAttribute("autocapitalize","off");inp.setAttribute("spellcheck","false");inp.value=s.val||"";inp.autocomplete="off";inp.disabled=!!s.done;
+    const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";c.disabled=!!s.done;
+    const go=()=>{const v=inp.value; if(!v.trim()) return; const ok=q.acc.map(norm).includes(norm(v)); setQ(quiz.id,i,{done:true,ok,val:v}); rerender(box,quiz,q,i)};
+    c.onclick=go; inp.onkeydown=e=>{if(e.key==="Enter") go()};
+    r.append(inp,c);
+    if(!s.done){const h=document.createElement("button");h.className="btn ghost";h.textContent="Weiß ich nicht";h.onclick=()=>{setQ(quiz.id,i,{done:true,ok:false,val:""});rerender(box,quiz,q,i)};r.appendChild(h)}
+    box.appendChild(r);
+    if(s.done) fb(box,s.ok,esc(q.ex));
+  }
+  else if(q.t==="order"){
+    const order=seededShuffle(q.items,i*5+quiz.id.length*3+2);
+    const picks=s.picks||{};
+    order.forEach(oi=>{
+      const row=document.createElement("div");row.className="order-item";
+      const sel=document.createElement("select");sel.id=`o-${quiz.id}-${i}-${oi}`;sel.disabled=!!s.done;sel.setAttribute("aria-label","Position");
+      sel.innerHTML=`<option value="">–</option>`+q.items.map((_,k)=>`<option value="${k}">${k+1}</option>`).join("");
+      if(picks[oi]!==undefined) sel.value=picks[oi];
+      sel.onchange=()=>{const p={...(qState(quiz.id,i)||{}).picks};p[oi]=sel.value===""?undefined:+sel.value;state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={picks:p};save();rerender(box,quiz,q,i)};
+      const sp=document.createElement("span");sp.textContent=q.items[oi];
+      if(s.done){sp.style.color=picks[oi]===oi?"var(--ok)":"var(--bad)"}
+      row.append(sel,sp);box.appendChild(row);
+    });
+    if(!s.done){const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn";c.textContent="Prüfen";
+      c.disabled=q.items.some((_,k)=>picks[k]===undefined);
+      c.onclick=()=>{const ok=q.items.every((_,k)=>picks[k]===k);setQ(quiz.id,i,{done:true,ok,picks});rerender(box,quiz,q,i)};r.appendChild(c);box.appendChild(r);}
+    else fb(box,s.ok,"Richtige Reihenfolge:<ol style='margin:.3rem 0;padding-left:1.3rem'>"+q.items.map(x=>`<li>${esc(x)}</li>`).join("")+"</ol>"+esc(q.ex));
+  }
+  else if(q.t==="open"){
+    const ta=document.createElement("textarea");ta.id=`t-${quiz.id}-${i}`;ta.lang="en";ta.placeholder="Your answer (in English, full sentences)";ta.value=s.val||"";
+    ta.oninput=()=>{state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...(state[quiz.id][i]||{}),val:ta.value};save()};
+    box.appendChild(ta);
+    const r=document.createElement("div");r.className="row";const c=document.createElement("button");c.className="btn"+(s.shown?" ghost":"");c.textContent=s.shown?"Musterlösung ausblenden":"Musterlösung zeigen";
+    c.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,val:ta.value,shown:!cur.shown};save();rerender(box,quiz,q,i)};
+    r.appendChild(c);box.appendChild(r);
+    if(s.shown){
+      const d=document.createElement("div");d.className="fb info model";d.innerHTML=`<b class="v">Musterlösung</b>${q.model}<div class="grade">${esc(q.grade)}</div>`;
+      const sr=document.createElement("div");sr.className="selfrate";sr.innerHTML=`<span style="color:var(--muted);font-size:.85rem;align-self:center">Meine Antwort war:</span>`;
+      ["fast alles drin","das Wichtigste drin","große Lücken"].forEach(lbl=>{const b=document.createElement("button");b.textContent=lbl;if(s.self===lbl)b.classList.add("on");
+        b.onclick=()=>{const cur=qState(quiz.id,i)||{};state[quiz.id]=state[quiz.id]||{};state[quiz.id][i]={...cur,self:lbl};save();rerender(box,quiz,q,i)};sr.appendChild(b)});
+      d.appendChild(sr);box.appendChild(d);
+    }
+  }
+  return box;
+}
+function rerender(box,quiz,q,i){box.replaceWith(renderQ(quiz,q,i));}
+
+function gradeHint(p){
+  if(p>=92) return "Sehr gut, das entspricht etwa dem Niveau einer 1,3 oder besser.";
+  if(p>=85) return "Gut dabei, etwa 1,7-Niveau. Lies die Erklärungen der falschen Antworten noch einmal.";
+  if(p>=78) return "Etwa 2,0-Niveau. Wiederhole die falschen Aufgaben morgen noch einmal.";
+  return "Hier lohnt sich Wiederholen: Erklärungen lesen, dann die Runde zurücksetzen und neu starten.";
+}
+function renderScore(){
+  const quiz=QUIZZES.find(q=>q.id===current); const el=$("#score"); el.innerHTML="";
+  const box=document.createElement("div");box.className="score";
+  if(quiz.id==="probe"){
+    const n=quiz.qs.length; const shown=quiz.qs.filter((_,i)=>(qState(quiz.id,i)||{}).self).length;
+    box.innerHTML=`<span class="big">${shown}/${n}</span><span>Aufgaben selbst bewertet</span><span class="hint">Tipp für Eltern: Lasst Leo seinen Tagebucheintrag laut auf Englisch erzählen und eine Grammatikregel (z. B. wann das Relativpronomen wegfallen darf) auf Deutsch erklären, ohne Zettel. Wer das frei kann, schafft die 1,3.</span>`;
+  } else {
+    const t=tally(quiz); const p=t.done?Math.round(t.ok/t.total*100):0;
+    box.innerHTML=`<span class="big">${t.ok}/${t.total}</span><span>richtig · ${t.done} von ${t.total} beantwortet</span>`+(t.done===t.total?`<span class="hint">${p} %: ${gradeHint(p)}</span>`:`<span class="hint">Beantworte alle Aufgaben, dann gibt es eine Einschätzung.</span>`);
+  }
+  const r=document.createElement("button");r.className="btn ghost";r.textContent="Runde zurücksetzen";r.style.marginLeft="auto";
+  r.onclick=()=>{delete state[quiz.id];save();render()};box.appendChild(r);
+  el.appendChild(box);
+}
+function render(){
+  renderTabs();
+  const quiz=QUIZZES.find(q=>q.id===current); const p=$("#panel"); p.innerHTML="";
+  const h=document.createElement("h2");h.textContent=quiz.title.replace(/^\d · /,"");p.appendChild(h);
+  const intro=document.createElement("p");intro.className="intro";intro.textContent=quiz.intro;p.appendChild(intro);
+  if(quiz.rule){const r=document.createElement("div");r.className="fb info rule";r.innerHTML="<b class=\"v\">Merkkasten</b>"+quiz.rule;r.style.margin="0 0 1.2rem";p.appendChild(r);}
+  quiz.qs.forEach((q,i)=>p.appendChild(renderQ(quiz,q,i)));
+  renderScore();
+}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(QUIZZES.some(q=>q.id===h)){current=h;render()}});
+render();
+</script>
+
+</body>
+</html>
